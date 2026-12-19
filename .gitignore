@@ -1,0 +1,27 @@
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials/
+secrets/
+
+# Client sessions, storage, and collected content
+*.session
+*.session-*
+*.session.*
+*.sqlite*
+*.db
+*.db-*
+/data/
+/exports/
+/logs/
+/sessions/
+/tdlib-db/
+*.log
+
+# Local development
+.venv/
+__pycache__/
