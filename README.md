@@ -1,9 +1,9 @@
 # Telegram Knowledge Grabber
 
-Проект для пополнения Базы знаний практическим опытом из публикаций Telegram и обсуждений под ними. Заметки помогут при разработке локальных и облачных ИИ-агентов.
+Telegram Knowledge Grabber collects practical lessons from Telegram channel posts and their discussion threads for a shared knowledge base. The notes support the development of local and cloud-hosted AI agents.
 
-Запланирован один проход каждое утро по выбранным источникам. Находка для Базы знаний содержит практический вывод, условия его применения и ссылки на исходные сообщения.
+The project is designed to check selected sources once each morning. Each finding includes a practical takeaway, the conditions under which it applies, and links to the original messages.
 
-Проект на стадии постановки задачи. Откройте [документацию](docs/index.md), чтобы узнать, что согласовано и с чего начнётся разработка.
+The project is at the planning stage. The [documentation](docs/index.md) describes the agreed workflow and the first prototype.
 
-Код и документация распространяются по [лицензии MIT](LICENSE). Для использования материалов из Telegram действуют [условия платформы](https://telegram.org/tos/content-licensing).
+The code and documentation are released under the [MIT License](LICENSE). Use of Telegram content is subject to [Telegram's terms](https://telegram.org/tos/content-licensing).

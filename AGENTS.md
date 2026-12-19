@@ -1,8 +1,9 @@
-# Работа над Telegram Knowledge Grabber
+# Working on Telegram Knowledge Grabber
 
-- Начинай с [README.md](README.md) и [карты документации](docs/index.md).
-- Веди небольшие самостоятельные заметки в `docs/`. Добавляй относительные ссылки между связанными страницами и отмечай принятые решения в карте документации.
-- Обновляй документацию вместе с изменениями в поведении, данных или запуске. Отмечай, какие части уже проверены. Карточка в личном хранилище Zet служит навигацией. Сборка, запуск и документация проекта самодостаточны.
-- Проверяй изменения сборщика на синтетических или явно разрешённых материалах. Условия подключения источников описаны в [границах проекта](docs/system-overview.md).
-- Храни ключи, токены и файлы сессий Telegram в локальном окружении. В публичный репозиторий включай синтетические примеры. Перед публикацией проверяй состав изменений.
-- Для изменений в документации проверяй относительные ссылки. При появлении реализации добавь сюда её фактические команды проверки.
+- Start with the [README](README.md) and the [documentation index](docs/index.md).
+- Write and maintain all project documentation in English.
+- Keep notes in `docs/` short and self-contained. Use relative links between related pages and refer to documented decisions from the index.
+- Update the documentation when behavior, data handling, or startup procedures change. Record what has been verified. The Zet project card serves as a bookmark. The project's build, documentation, and runtime are self-contained.
+- Validate collector changes on synthetic or explicitly authorized material. See the [project scope](docs/system-overview.md) for conditions on connecting sources.
+- Keep keys, tokens, and Telegram session files in the local environment. Use synthetic examples in the public repository. Review the files included in each change before publishing.
+- Check relative links when editing documentation. Add the commands for verifying the implementation here once they are available.

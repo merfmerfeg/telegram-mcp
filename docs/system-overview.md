@@ -1,19 +1,19 @@
-# Цель и границы проекта
+# Project Scope
 
-Telegram Knowledge Grabber — отдельный источник для общей Базы знаний о разработке ИИ-агентов. LifeLog может пополнять ту же Базу знаний самостоятельно.
+Telegram Knowledge Grabber is a source for a shared knowledge base about building AI agents. LifeLog can contribute to the same knowledge base independently.
 
-## Согласованный сценарий
+## Agreed Workflow
 
-1. Утром клиент Telegram читает доступные посты в выбранных каналах и комментарии к ним. Для подключения обсуждений используем клиентский API. [Документация Telegram о комментариях](https://core.telegram.org/api/discussion)
-2. Каждый проход продолжает чтение с последней успешной синхронизации источника. В выборку входят и новые комментарии к старым постам. Пропущенный проход можно догнать при следующем запуске.
-3. Из обсуждения извлекаются кандидаты в заметки о настройке агентов, отладке и применении инструментов. В каждом кандидате фиксируются вывод, условия его применимости, статус проверки и ссылки на пост и ключевые ответы. Если вывод уже есть в Базе знаний, предлагаем дополнить существующую заметку.
+1. Each morning, a Telegram client reads the available posts and comments in the selected channels. It uses the client API to access discussion threads. [Telegram documentation on discussion threads](https://core.telegram.org/api/discussion)
+2. Each run resumes where the last successful sync left off for each source. It picks up new comments on older posts and catches up after a missed run.
+3. The project identifies candidate notes on agent setup, troubleshooting, and tooling. Each candidate records the takeaway, when it applies, whether it has been verified, and links to the post and key replies. If the knowledge base already covers the takeaway, the project proposes an update to the existing note.
 
-## Первый прототип
+## First Prototype
 
-На синтетических ветках проверим две ситуации. Поздний комментарий должен попасть в обработку, а повторное чтение после сбоя должно сохранить один экземпляр каждого сообщения. Затем проверим покрытие одного или двух разрешённых источников. Выбор библиотеки, глубины загрузки истории и формата импорта в Базу знаний остаётся открытым.
+Use synthetic threads to verify that a late comment is picked up and that rereading a thread after a failure keeps one copy of each message. Then check coverage for one or two authorized sources. The client library, the amount of history to load, and the knowledge base import format remain open.
 
-## Условия использования источников
+## Conditions for Using Sources
 
-До подключения реального источника нужно проверить, разрешён ли запланированный способ сбора, хранения и обработки. Telegram ограничивает доступ к пользовательскому контенту и запрещает его сбор и использование для разработки, улучшения и развёртывания ИИ. Условия предусматривают ограниченные исключения при индивидуальном явном согласии всех затронутых пользователей для конкретного контента и контекста. [Условия использования контента Telegram](https://telegram.org/tos/content-licensing) · [Условия Telegram API](https://core.telegram.org/api/terms)
+Before connecting a live source, verify that the proposed collection, storage, and processing are permitted. Telegram restricts access to user-generated content and prohibits collecting it or using it to develop, enhance, or deploy AI. Its terms provide for limited exceptions when all affected users individually give explicit consent for the specific content and context. [Telegram's content licensing terms](https://telegram.org/tos/content-licensing) · [Telegram API terms](https://core.telegram.org/api/terms)
 
-Доступ к каналу через клиент подтверждает лишь техническую возможность чтения. Прототип начинаем с синтетических данных.
+Client access establishes that a channel can be read. The first prototype uses synthetic data.
