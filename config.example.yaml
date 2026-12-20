@@ -1,0 +1,31 @@
+# Copy this file to config.yaml (or manage it through `telegram-mcp ui`).
+# Keep secrets (TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_SESSION_STRING) in .env.
+#
+# Note: telegram-mcp does not manage channel subscriptions. Pass any channel or chat
+# directly to MCP tools (`sync_chats`, `read_recent_messages`, `search_messages`), and
+# local SQLite will automatically remember cursors, history, and processed threads.
+
+telegram:
+  api_id_env: TELEGRAM_API_ID
+  api_hash_env: TELEGRAM_API_HASH
+  session_string_env: TELEGRAM_SESSION_STRING
+  session_path: sessions/telegram.session
+  # How many days back `sync_chats` reads the very first time a channel is synced
+  initial_lookback_days: 7
+  max_posts_per_run: 200
+  max_discussion_messages_per_run: 1000
+  include_discussion_comments: true
+  # Fallback thread scan if a channel's linked discussion group feed is unavailable
+  fallback_thread_scan_posts: 20
+  # Polite delay between Telegram API calls
+  request_delay_seconds: 1.0
+  max_flood_wait_seconds: 120
+
+storage:
+  # Local SQLite database for sync/read cursors, deduplicated messages, and processed threads
+  sqlite_path: data/state.sqlite3
+
+ui:
+  # Local setup UI always binds strictly to loopback by default
+  host: 127.0.0.1
+  port: 8765

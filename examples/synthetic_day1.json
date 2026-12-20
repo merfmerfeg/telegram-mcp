@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "source_key": "synthetic_ai_lab",
+      "channel_identifier": "@synthetic_ai_lab",
+      "channel_id": 1001999001,
+      "channel_username": "synthetic_ai_lab",
+      "channel_title": "Synthetic AI Agent Lab",
+      "discussion_chat_id": 1001999002,
+      "discussion_username": "synthetic_ai_lab_chat",
+      "discussion_title": "Synthetic AI Agent Lab Discussion",
+      "posts": [
+        {
+          "message_id": 101,
+          "discussion_root_message_id": 5001,
+          "author_name": "Synthetic AI Agent Lab",
+          "posted_at": "2026-12-15T07:30:00Z",
+          "text": "Running local tool-calling agents on Ollama with 14B models often fails silently because the default 4096-token context window truncates tool schemas and system prompts. Raising num_ctx explicitly solved most broken JSON tool calls in our tests."
+        },
+        {
+          "message_id": 102,
+          "discussion_root_message_id": 5002,
+          "author_name": "Synthetic AI Agent Lab",
+          "posted_at": "2026-12-15T08:00:00Z",
+          "text": "Good morning everyone! Pure noise off-topic meme thread for Friday."
+        }
+      ],
+      "comments": [
+        {
+          "message_id": 5010,
+          "thread_root_post_id": 101,
+          "discussion_root_message_id": 5001,
+          "reply_to_message_id": 5001,
+          "author_name": "Alex",
+          "author_username": "alex_dev",
+          "posted_at": "2026-12-15T08:15:00Z",
+          "text": "Confirmed on Ollama 0.6 with qwen2.5:14b-instruct-q4_K_M on a 16GB GPU: setting num_ctx=16384 and kv cache quantization q8_0 kept VRAM under 13.5GB and cut malformed tool arguments to near zero."
+        },
+        {
+          "message_id": 5011,
+          "thread_root_post_id": 101,
+          "discussion_root_message_id": 5001,
+          "reply_to_message_id": 5010,
+          "author_name": "Mina",
+          "author_username": "mina_ops",
+          "posted_at": "2026-12-15T09:05:00Z",
+          "text": "Watch out for thinking models like DeepSeek-R1 or Qwen3 when parsing JSON locally: they may emit <think>...</think> tags before the JSON payload unless you strip reasoning blocks before json.loads()."
+        }
+      ]
+    }
+  ]
+}

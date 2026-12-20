@@ -1,6 +1,13 @@
 # Local configuration and credentials
 .env
 .env.*
+!.env.example
+config.yaml
+config.yml
+config.local.yaml
+config.local.yml
+*.local.yaml
+*.local.yml
 *.pem
 *.key
 *.pfx
@@ -17,6 +24,7 @@ secrets/
 *.db-*
 /data/
 /exports/
+/output/
 /logs/
 /sessions/
 /tdlib-db/
@@ -25,3 +33,9 @@ secrets/
 # Local development
 .venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
