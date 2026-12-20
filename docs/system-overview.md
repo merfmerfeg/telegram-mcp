@@ -19,6 +19,7 @@ Verified locally with `uv run ruff check src tests` and `uv run pytest -v`:
 - Cursor isolation: quick `read_recent_messages(only_new=True)` tracks `last_read_message_id` independently of `sync_chats` channel/discussion cursors and never downgrades stored `post` rows.
 - Crash recovery: rereading after a simulated mid-run collector failure keeps strictly one copy of each message in SQLite.
 - Local Web Setup UI security & behavior: loopback guard, CSRF token + Origin validation, masked `TELEGRAM_API_HASH` handling, default settings persistence, and cursor reset.
+- One-line installers (`install.ps1`, `install.sh`) and `telegram-mcp connect` auto-registration tested for Codex, Antigravity, Claude Code, and OpenCode.
 
 ## Conditions for Using Sources
 

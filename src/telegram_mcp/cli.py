@@ -13,6 +13,7 @@ from pathlib import Path
 import uvicorn
 
 from telegram_mcp import __version__
+from telegram_mcp.clients import ALL_CLIENTS, connect_clients
 from telegram_mcp.collectors import (
     CollectorError,
     FixtureCollector,
@@ -166,6 +167,25 @@ def _cmd_status(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_connect(args: argparse.Namespace) -> int:
+    cfg_path = Path(args.config).expanduser().resolve()
+    project_dir = Path(args.project_dir).expanduser().resolve() if args.project_dir else cfg_path.parent
+    selected = None if (not args.client or "all" in args.client) else args.client
+
+    results = connect_clients(
+        project_dir=project_dir,
+        config_path=cfg_path,
+        clients=selected,
+        server_name=args.name,
+        dry_run=args.dry_run,
+        force=args.force,
+    )
+    for res in results:
+        note = f" ({res.reason})" if res.reason else ""
+        print(f"[{res.status:12}] {res.client:11} -> {res.config_path}{note}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="telegram-mcp",
@@ -227,6 +247,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_status.add_argument("--env-file", default=".env", help="Path to .env file.")
     p_status.add_argument("--chat", default=None, help="Filter status to a single cached chat.")
 
+    p_connect = subparsers.add_parser(
+        "connect",
+        help="Register telegram-mcp in detected MCP clients (Codex, Antigravity, Claude Code, OpenCode).",
+    )
+    p_connect.add_argument("--config", default="config.yaml", help="Path to config YAML.")
+    p_connect.add_argument(
+        "--project-dir",
+        default=None,
+        help="Project directory containing .venv (defaults to config.yaml's folder).",
+    )
+    p_connect.add_argument(
+        "--client",
+        action="append",
+        choices=["all", *ALL_CLIENTS],
+        default=None,
+        help="Client(s) to configure (default: auto-detect all installed clients).",
+    )
+    p_connect.add_argument("--name", default="telegram", help="MCP server name (default: telegram).")
+    p_connect.add_argument("--dry-run", action="store_true", help="Preview changes without editing files.")
+    p_connect.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite an existing MCP entry with the same name.",
+    )
+
     return parser
 
 
@@ -249,6 +294,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(_cmd_sync_async(args))
         if args.command == "status":
             return _cmd_status(args)
+        if args.command == "connect":
+            return _cmd_connect(args)
     except (ConfigurationError, CollectorError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

@@ -1,10 +1,37 @@
 # Connecting MCP Clients
 
-`telegram-mcp` speaks standard `stdio` MCP and does not depend on Codex Host or any specific harness. The Setup UI (`uv run telegram-mcp ui`) generates copy-paste snippets with your exact local paths; examples are shown below.
+`telegram-mcp` speaks standard `stdio` MCP and does not depend on Codex Host or any specific harness.
 
-For fastest startup on Windows (without depending on `uv` being in a GUI process `PATH`), you can also point `command` directly at `<repo>/.venv/Scripts/telegram-mcp.exe` with `args = ["serve", "--config", "<repo>/config.yaml"]`.
+## Automatic Registration (`telegram-mcp connect`)
 
-## Codex (`config.toml`)
+The one-line installers ([`install.ps1`](../install.ps1) and [`install.sh`](../install.sh)) automatically run `telegram-mcp connect`, or you can invoke it directly from your cloned folder:
+
+```powershell
+# Preview changes without modifying any client config
+uv run telegram-mcp connect --dry-run
+
+# Auto-detect and configure Codex, Antigravity, Claude Code, and OpenCode
+uv run telegram-mcp connect
+
+# Or target a specific client
+uv run telegram-mcp connect --client codex --client claude-code
+```
+
+### One-Line Installer Environment Overrides
+
+Set any of these variables before running [`install.ps1`](../install.ps1) or [`install.sh`](../install.sh):
+
+- `TELEGRAM_MCP_DIR` — custom install directory (default: `~/.telegram-mcp`).
+- `TELEGRAM_MCP_NO_CONNECT=1` — skip automatic MCP client registration.
+- `TELEGRAM_MCP_NO_UI=1` — do not launch the local Setup UI at the end of installation.
+
+## Manual Configuration
+
+The Setup UI (`uv run telegram-mcp ui`) generates copy-paste snippets with your exact local paths; examples are shown below.
+
+For fastest startup without depending on `uv` being on a GUI process `PATH`, you can point `command` directly at `<repo>/.venv/Scripts/telegram-mcp.exe` (Windows) or `<repo>/.venv/bin/telegram-mcp` (macOS/Linux) with `args = ["serve", "--config", "<repo>/config.yaml"]`.
+
+### Codex (`config.toml`)
 
 Add to your Codex `config.toml`:
 
@@ -18,7 +45,7 @@ args = [
 ]
 ```
 
-## Antigravity / Claude Desktop / Cursor (JSON)
+### Antigravity / Claude Desktop / Cursor (JSON)
 
 Add to your client's MCP JSON configuration (for Antigravity: `~/.gemini/config/mcp_config.json`):
 
@@ -37,13 +64,13 @@ Add to your client's MCP JSON configuration (for Antigravity: `~/.gemini/config/
 }
 ```
 
-## Claude Code CLI
+### Claude Code CLI
 
 ```powershell
 claude mcp add --scope user telegram -- uv --directory "/path/to/telegram-mcp" run telegram-mcp serve --config "/path/to/telegram-mcp/config.yaml"
 ```
 
-## OpenCode CLI
+### OpenCode CLI
 
 ```powershell
 opencode mcp add --global telegram -- uv --directory "/path/to/telegram-mcp" run telegram-mcp serve --config "/path/to/telegram-mcp/config.yaml"
